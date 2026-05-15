@@ -1,0 +1,90 @@
+import java.util.*;
+
+class Marksheet {
+    String name;
+    int rollNo;
+    int sub1, sub2, sub3, sub4, sub5;
+    int total;
+    double percentage;
+    String division;
+    void input() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Student Name: ");
+        name = sc.nextLine();
+
+        System.out.print("Enter Roll Number: ");
+        rollNo = sc.nextInt();
+
+        System.out.print("Enter Marks of Subject 1: ");
+        sub1 = sc.nextInt();
+
+        System.out.print("Enter Marks of Subject 2: ");
+        sub2 = sc.nextInt();
+
+        System.out.print("Enter Marks of Subject 3: ");
+        sub3 = sc.nextInt();
+
+        System.out.print("Enter Marks of Subject 4: ");
+        sub4 = sc.nextInt();
+
+        System.out.print("Enter Marks of Subject 5: ");
+        sub5 = sc.nextInt();
+    }
+    void calculate() {
+
+        total = sub1 + sub2 + sub3 + sub4 + sub5;
+
+        // Percentage formula
+        percentage = total / 5.0;
+        if (percentage >= 90) {
+            division = "A+ Grade";
+        }
+        else if (percentage >= 75) {
+            division = "A Grade";
+        }
+        else if (percentage >= 60) {
+            division = "B Grade";
+        }
+        else if (percentage >= 50) {
+            division = "C Grade";
+        }
+        else if (percentage >= 33) {
+            division = "Pass";
+        }
+        else {
+            division = "Fail";
+        }
+    }
+
+    // Method to display marksheet
+    void display() {
+
+        System.out.println("\n========== MARKSHEET ==========");
+        System.out.println("Student Name : " + name);
+        System.out.println("Roll Number  : " + rollNo);
+
+        System.out.println("--------------------------------");
+        System.out.println("Subject 1 : " + sub1);
+        System.out.println("Subject 2 : " + sub2);
+        System.out.println("Subject 3 : " + sub3);
+        System.out.println("Subject 4 : " + sub4);
+        System.out.println("Subject 5 : " + sub5);
+
+        System.out.println("--------------------------------");
+        System.out.println("Total Marks : " + total);
+        System.out.println("Percentage  : " + percentage + "%");
+        System.out.println("Result      : " + division);
+        System.out.println("================================");
+    }
+}
+        class result
+        {
+        public static void main(String[] args) {
+        Marksheet obj = new Marksheet();
+
+        obj.input();
+        obj.calculate();
+        obj.display();
+    }
+}
